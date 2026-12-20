@@ -11,8 +11,8 @@ function fail(message: string): never {
   process.exit(1);
 }
 
-if (entry.trim().length === 0) {
-  fail("entry is empty");
+if (entry.trim().length === 0 || entry !== entry.trim()) {
+  fail("entry is empty or padded");
 }
 
 if (entry.includes("\n") || entry.includes("\r")) {
